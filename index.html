@@ -339,6 +339,17 @@ footer .hand{color:var(--orange);font-size:14px;display:block}
   .notebook{padding-left:40px}
   .step p,details{max-width:46em}
 }
+.itin{display:grid;gap:12px}
+.it-day{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper)}
+.it-h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.it-h b{font-size:16px}.it-h span{font-size:13px;color:var(--ink-soft)}
+.it-day ol{list-style:none;margin:0;padding:0}
+.it-stop{display:grid;grid-template-columns:3.4em 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.45}
+.it-t{font-size:12.5px;color:var(--ink-soft);padding-top:2px;font-variant-numeric:tabular-nums}
+.it-n{word-break:break-word}.it-eat .it-n::before{content:"🍜 "}.it-see .it-n::before{content:"📍 "}.it-go .it-n::before{content:"🚕 "}.it-rest .it-n::before{content:"💆 "}.it-free .it-n::before{content:"🛍️ "}.it-bar .it-n::before{content:"🍸 "}.it-cafe .it-n::before{content:"☕ "}.it-bar .it-n::before{content:"🍸 "}.it-cafe .it-n::before{content:"☕ "}.it-bar .it-n::before{content:"🍸 "}.it-cafe .it-n::before{content:"☕ "}
+.it-note{display:block;font-size:12.5px;color:var(--ink-soft)}
+.it-stop .map{color:var(--teal);text-decoration:underline;text-underline-offset:2px;font-size:12.5px;margin-left:6px}
+.it-foot{font-size:12.5px;color:var(--ink-soft);margin:4px 0 0}
 </style>
 </head>
 <body>
@@ -550,7 +561,7 @@ footer .hand{color:var(--orange);font-size:14px;display:block}
   </article>
 
   <h3>地點收集箱</h3>
-  <p class="lead-s">想去的地方先丟進來，會自動分類；分錯可以手動改。排行程時再從這裡挑。<br><span class="owner-only">※ 收集箱只由 Marina 新增、修改和刪除。</span></p>
+  <p class="lead-s">已選的打卡景點大家都看得到，點「地圖」會開 Google 地圖。<br><span class="owner-only">※ 用下方表單新增的地點只存在這台裝置，別人看不到。收集箱只由 Marina 新增、修改和刪除。</span></p>
   <div class="bin">
     <div class="bin-form">
       <input id="pName" type="text" placeholder="地點名稱，例如：Cộng Cà Phê、濱城市場" aria-label="地點名稱" autocomplete="off">
@@ -566,7 +577,7 @@ footer .hand{color:var(--orange);font-size:14px;display:block}
   </div>
 
   <h3>每日行程</h3>
-  <div class="empty">還沒排。先把地點收進收集箱，之後再一起排。</div>
+  <div class="itin"><div class="it-day"><div class="it-h"><b>12/30（三）</b><span>抵達・按摩・阮惠街夜景</span></div><ol><li class="it-stop it-go"><span class="it-t">10:25</span><div><span class="it-n">抵達新山一機場 → Grab 回住處</span><span class=it-note>先寄放行李</span></div></li><li class="it-stop it-rest"><span class="it-t">14:00</span><div><span class="it-n">按摩放鬆</span><span class=it-note>住處附近找店，早班機後放鬆一下；建議先預約</span></div></li><li class="it-stop it-eat"><span class="it-t">18:00</span><div><span class="it-n">晚餐：住處附近隨便吃</span><a class="map" href="https://www.google.com/maps/search/?api=1&query=The%20Sun%20Avenue%20Mai%20Ch%C3%AD%20Th%E1%BB%8D%20Ho%20Chi%20Minh" target="_blank" rel="noopener">地圖</a><span class=it-note>樓下有商場和咖啡店</span></div></li><li class="it-stop it-see"><span class="it-t">19:30</span><div><span class="it-n">阮惠步行街</span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Ph%E1%BB%91%20%C4%91i%20b%E1%BB%99%20Nguy%E1%BB%85n%20Hu%E1%BB%87%20Ho%20Chi%20Minh" target="_blank" rel="noopener">地圖</a><span class=it-note>Grab 約 15 分鐘；12/28–31 每晚有跨年倒數活動</span></div></li><li class="it-stop it-see"><span class="it-t"></span><div><span class="it-n">咖啡公寓（42 阮惠街）</span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Chung%20c%C6%B0%2042%20Nguy%E1%BB%85n%20Hu%E1%BB%87%20Ho%20Chi%20Minh" target="_blank" rel="noopener">地圖</a><span class=it-note>挑一間陽台咖啡廳看夜景</span></div></li><li class="it-stop it-see"><span class="it-t"></span><div><span class="it-n">西貢市大劇院</span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Nh%C3%A0%20h%C3%A1t%20Th%C3%A0nh%20ph%E1%BB%91%20H%E1%BB%93%20Ch%C3%AD%20Minh%20Ho%20Chi%20Minh" target="_blank" rel="noopener">地圖</a><span class=it-note>步行街底，晚上有燈光投影</span></div></li></ol></div><div class="it-day"><div class="it-h"><b>12/31（四）</b><span>教堂郵局・好餐廳・河邊跨年</span></div><ol><li class="it-stop it-rest"><span class="it-t">上午</span><div><span class="it-n">睡到自然醒，在住處休息</span><span class=it-note>保留體力跨年</span></div></li><li class="it-stop it-eat"><span class="it-t">12:30</span><div><span class="it-n">午餐：Cơm Ngon Siba（越式家常套餐，有冷氣）</span><a class="map" href="https://www.google.com/maps/search/?api=1&query=C%C6%A1m%20Ngon%20Siba%2062%20Song%20H%C3%A0nh%20Th%E1%BA%A3o%20%C4%90i%E1%BB%81n%20Ho%20Chi%20Minh" target="_blank" rel="noopener">地圖</a><span class=it-note>62 Song Hành，守添區，離住處近</span></div></li><li class="it-stop it-see"><span class="it-t">15:30</span><div><span class="it-n">聖母大教堂</span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Nh%C3%A0%20th%E1%BB%9D%20%C4%90%E1%BB%A9c%20B%C3%A0%20S%C3%A0i%20G%C3%B2n%20Ho%20Chi%20Minh" target="_blank" rel="noopener">地圖</a><span class=it-note>先在住處換好跨年要穿的衣服再出門；能否進內部參觀待確認</span></div></li><li class="it-stop it-see"><span class="it-t"></span><div><span class="it-n">西貢中央郵局</span><a class="map" href="https://www.google.com/maps/search/?api=1&query=B%C6%B0u%20%C4%91i%E1%BB%87n%20Trung%20t%C3%A2m%20S%C3%A0i%20G%C3%B2n%20Ho%20Chi%20Minh" target="_blank" rel="noopener">地圖</a><span class=it-note>就在教堂旁</span></div></li><li class="it-stop it-see"><span class="it-t"></span><div><span class="it-n">胡志明市書街</span><a class="map" href="https://www.google.com/maps/search/?api=1&query=%C4%90%C6%B0%E1%BB%9Dng%20s%C3%A1ch%20Nguy%E1%BB%85n%20V%C4%83n%20B%C3%ACnh%20Ho%20Chi%20Minh" target="_blank" rel="noopener">地圖</a><span class=it-note>郵局旁邊，逛完走去晚餐約 10 分鐘</span></div></li><li class="it-stop it-eat"><span class="it-t">18:30</span><div><span class="it-n">晚餐：Hoa Túc（米其林指南推薦越菜）</span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Hoa%20T%C3%BAc%2074/7%20Hai%20B%C3%A0%20Tr%C6%B0ng%20Ho%20Chi%20Minh" target="_blank" rel="noopener">地圖</a><span class=it-note>74/7 Hai Bà Trưng，老鴉片廠改建，有露台；跨年夜務必訂位</span></div></li><li class="it-stop it-see"><span class="it-t">20:30</span><div><span class="it-n">阮惠步行街：跨年倒數氣氛＋燈光投影</span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Ph%E1%BB%91%20%C4%91i%20b%E1%BB%99%20Nguy%E1%BB%85n%20Hu%E1%BB%87%20Ho%20Chi%20Minh" target="_blank" rel="noopener">地圖</a><span class=it-note>人民委員會大樓、Rex 飯店、大劇院有 3D 投影</span></div></li><li class="it-stop it-go"><span class="it-t">21:45</span><div><span class="it-n">Grab 回河的東岸</span><span class=it-note>22:00 前離開市中心，避開封路和叫車高峰</span></div></li><li class="it-stop it-bar"><span class="it-t">22:30</span><div><span class="it-n">Chang Vang Rooftop 河邊喝一杯</span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Chang%20Vang%20Rooftop%20B%C3%ACnh%20An%20Th%E1%BB%A7%20%C4%90%E1%BB%A9c%20Ho%20Chi%20Minh" target="_blank" rel="noopener">地圖</a><span class=it-note>西貢河邊、平價；跨年夜要不要訂位待確認</span></div></li><li class="it-stop it-see"><span class="it-t">00:00</span><div><span class="it-n">看跨年煙火（0:00–0:15）</span><a class="map" href="https://www.google.com/maps/search/?api=1&query=H%E1%BA%A7m%20Th%E1%BB%A7%20Thi%C3%AAm%20An%20Kh%C3%A1nh%20Ho%20Chi%20Minh" target="_blank" rel="noopener">地圖</a><span class=it-note>官方煙火點在隧道口（安慶），從酒吧看不到的話就提早移到河邊</span></div></li><li class="it-stop it-go"><span class="it-t">00:30</span><div><span class="it-n">回住處</span><span class=it-note>同一區，短程就到</span></div></li></ol></div><div class="it-day"><div class="it-h"><b>1/1（五）</b><span>粉紅教堂・濱城市場</span></div><ol><li class="it-stop it-rest"><span class="it-t">上午</span><div><span class="it-n">睡到自然醒</span></div></li><li class="it-stop it-eat"><span class="it-t">12:00</span><div><span class="it-n">午餐：Bánh Xèo 46A（越式煎餅）</span><a class="map" href="https://www.google.com/maps/search/?api=1&query=B%C3%A1nh%20x%C3%A8o%2046A%20%C4%90inh%20C%C3%B4ng%20Tr%C3%A1ng%20Ho%20Chi%20Minh" target="_blank" rel="noopener">地圖</a><span class=it-note>46A Đinh Công Tráng</span></div></li><li class="it-stop it-see"><span class="it-t"></span><div><span class="it-n">粉紅教堂（新定教堂）</span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Nh%C3%A0%20th%E1%BB%9D%20T%C3%A2n%20%C4%90%E1%BB%8Bnh%20Ho%20Chi%20Minh" target="_blank" rel="noopener">地圖</a><span class=it-note>離煎餅店走路幾分鐘；穿可遮肩膝的衣服</span></div></li><li class="it-stop it-cafe"><span class="it-t">14:00</span><div><span class="it-n">咖啡廳慢慢坐</span><span class=it-note>從收集箱挑一間，例如 Sturmfrei Haus</span></div></li><li class="it-stop it-see"><span class="it-t">16:30</span><div><span class="it-n">濱城市場</span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Ch%E1%BB%A3%20B%E1%BA%BFn%20Th%C3%A0nh%20Ho%20Chi%20Minh" target="_blank" rel="noopener">地圖</a><span class=it-note>先問價再議價；元旦營業時間待確認</span></div></li><li class="it-stop it-eat"><span class="it-t">19:00</span><div><span class="it-n">晚餐：Phở Hòa Pasteur（河粉老店）</span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Ph%E1%BB%9F%20H%C3%B2a%20Pasteur%20260C%20Pasteur%20Ho%20Chi%20Minh" target="_blank" rel="noopener">地圖</a><span class=it-note>260C Pasteur（現況待確認）</span></div></li></ol></div><div class="it-day"><div class="it-h"><b>1/2（六）</b><span>逛街日・CUR8</span></div><ol><li class="it-stop it-free"><span class="it-t">10:30</span><div><span class="it-n">逛衣服小店（上午）</span><span class=it-note>店家清單之後依位置排進來</span></div></li><li class="it-stop it-eat"><span class="it-t">12:30</span><div><span class="it-n">午餐：Bánh Mì Huỳnh Hoa（法國麵包）</span><a class="map" href="https://www.google.com/maps/search/?api=1&query=B%C3%A1nh%20m%C3%AC%20Hu%E1%BB%B3nh%20Hoa%2026%20L%C3%AA%20Th%E1%BB%8B%20Ri%C3%AAng%20Ho%20Chi%20Minh" target="_blank" rel="noopener">地圖</a><span class=it-note>26 Lê Thị Riêng，11:00 開門，常排隊</span></div></li><li class="it-stop it-free"><span class="it-t">13:30</span><div><span class="it-n">逛衣服小店（下午）</span></div></li><li class="it-stop it-eat"><span class="it-t">19:00</span><div><span class="it-n">晚餐：Bún Thịt Nướng Kiều Bảo（烤肉米線）</span><a class="map" href="https://www.google.com/maps/search/?api=1&query=B%C3%BAn%20th%E1%BB%8Bt%20n%C6%B0%E1%BB%9Bng%20Ki%E1%BB%81u%20B%E1%BA%A3o%20139%20%C4%90%E1%BB%81%20Th%C3%A1m%20Ho%20Chi%20Minh" target="_blank" rel="noopener">地圖</a><span class=it-note>139 Đề Thám，離 CUR8 近</span></div></li><li class="it-stop it-bar"><span class="it-t">21:00</span><div><span class="it-n">CUR8 週六 House 之夜</span><a class="map" href="https://www.google.com/maps/search/?api=1&query=CUR8%2049%20Ph%C3%B3%20%C4%90%E1%BB%A9c%20Ch%C3%ADnh%20Ho%20Chi%20Minh" target="_blank" rel="noopener">地圖</a><span class=it-note>49 Phó Đức Chính</span></div></li><li class="it-stop it-see"><span class="it-t"></span><div><span class="it-n">背包客街</span><a class="map" href="https://www.google.com/maps/search/?api=1&query=Ph%E1%BB%91%20T%C3%A2y%20B%C3%B9i%20Vi%E1%BB%87n%20Ho%20Chi%20Minh" target="_blank" rel="noopener">地圖</a><span class=it-note>就在 CUR8 附近；手機包包收好</span></div></li></ol></div><div class="it-day"><div class="it-h"><b>1/3（日）</b><span>朋友回台灣</span></div><ol><li class="it-stop it-eat"><span class="it-t">09:30</span><div><span class="it-n">早餐：住處附近</span></div></li><li class="it-stop it-go"><span class="it-t">12:45</span><div><span class="it-n">收行李，Grab 去機場</span><span class=it-note>wei x 彥 16:50 起飛，13:50 前到機場</span></div></li></ol></div><p class="it-foot">價格與營業時間來自店家／旅遊網站（2026/12），出發前請再確認。1/4–1/5 Marina 自由行，以逛街為主，之後再排。</p></div>
 </section>
 
 <!-- 04 好用 App -->
@@ -682,11 +693,35 @@ footer .hand{color:var(--orange);font-size:14px;display:block}
 
   // 地點收集箱
   (function(){
-    var CATS=["美食小吃","咖啡","歷史文化","按摩放鬆","服飾購物","其他"];
+    var CATS=["歷史文化","街區漫遊","選物書店","服飾購物","咖啡","酒吧微醺","美食小吃","按摩放鬆","其他"];
+    var PRESET=[
+      {name:"聖母大教堂",q:"Nhà thờ Đức Bà Sài Gòn",cat:"歷史文化",note:"修復工程收尾中，外觀可拍；能否進內部參觀待確認"},
+      {name:"西貢中央郵局",q:"Bưu điện Trung tâm Sài Gòn",cat:"歷史文化",note:"就在聖母大教堂旁邊，可以排在一起"},
+      {name:"粉紅教堂（新定教堂）",q:"Nhà thờ Tân Định",cat:"歷史文化",note:"在第三郡，拍照穿著要遮肩膝"},
+      {name:"西貢市大劇院",q:"Nhà hát Thành phố Hồ Chí Minh",cat:"歷史文化",note:"在阮惠步行街附近"},
+      {name:"阮惠步行街",q:"Phố đi bộ Nguyễn Huệ",cat:"街區漫遊",note:"晚上人多最熱鬧"},
+      {name:"咖啡公寓（42 阮惠街）",q:"Chung cư 42 Nguyễn Huệ",cat:"街區漫遊",note:"整棟老公寓都是咖啡廳和小店，就在阮惠步行街上"},
+      {name:"胡志明市書街",q:"Đường sách Nguyễn Văn Bình",cat:"街區漫遊",note:"在中央郵局旁邊"},
+      {name:"范五老／裴援背包客街",q:"Phố Tây Bùi Viện",cat:"街區漫遊",note:"晚上才熱鬧，包包斜背、手機收好"},
+      {name:"濱城市場",q:"Chợ Bến Thành",cat:"服飾購物",note:"先問價再議價"},
+      {name:"Rue Miche Boutique",q:"Rue Miche Boutique",cat:"服飾購物",ig:"ruemiche",note:"1952 年的法式別墅，集結 25 個以上越南在地設計品牌"},
+      {name:"naymai.day",q:"naymai.day",cat:"服飾購物",ig:"naymai.day",note:"自家服飾加寄賣選物，也有 zine，很適合挖寶"},
+      {name:"The Hidden Spine Bookshop",q:"The Hidden Spine Bookshop",cat:"選物書店",ig:"thehiddenspine.bookshop",note:"巷弄裡的獨立書店，英文與越文書，有自家文學周邊"},
+      {name:"OHQUAO The Local Edit",q:"OHQUAO The Local Edit",cat:"選物書店",ig:"ohquao",note:"在地設計選物：插畫、紙品、服飾，適合買禮物"},
+      {name:"Reading Cabin",q:"Reading Cabin",cat:"選物書店",note:"文具店：鋼筆、墨水、筆記本、獨立出版品"},
+      {name:"ommoi.found",q:"ommoi found",cat:"選物書店",ig:"ommoi.found",note:"選品＋古董，擺飾易碎要小心。店內小咖啡 hai__hom 每週只開四天，先確認時間"},
+      {name:"nem.space",q:"nem.space",cat:"選物書店",ig:"nem.space",note:"攝影師老闆用廢料做的燈具和椅子。要脫鞋進室內"},
+      {name:"Sturmfrei Haus",q:"Sturmfrei Haus",cat:"咖啡",ig:"sturmfrei_haus",note:"咖啡＋類比音樂聆聽空間，有黑膠和盤帶機，在建築樓上"},
+      {name:"CUR8 Saigon",q:"CUR8 49 Phó Đức Chính",cat:"酒吧微醺",ig:"cur8.sgn",note:"49 Phó Đức Chính。咖啡、調酒、音樂；週三現場音樂、週五嘻哈、週六 House，週一公休"},
+      {name:"Cái Tủ Bar",q:"Cái Tủ Bar",cat:"酒吧微醺",note:"隱藏酒吧，入口藏在衣櫃裡。調酒一杯約 34～36 萬越盾，另加 5% 服務費（網友分享，待確認）"}
+    ].map(function(p,i){p.id="preset"+i;p.fixed=true;return p});
     var RULES=[
       ["咖啡",/c[aà] ph[eê]|cafe|café|coffee|咖啡|cộng|katinat|highlands|phúc long|trung nguyên|the workshop|l'usine|okkio/i],
       ["按摩放鬆",/spa|massage|按摩|足療|足底|nail|美甲|洗頭|gội|tắm|sauna|三溫暖/i],
       ["歷史文化",/museum|bảo tàng|博物館|palace|dinh|宮|cathedral|nhà thờ|教堂|聖母|pagoda|chùa|temple|寺|廟|郵局|post office|bưu điện|地道|tunnel|củ chi|歌劇院|opera|劇院|紀念|memorial|古蹟|historic/i],
+      ["酒吧微醺",/bar\b|cocktail|調酒|酒吧|speakeasy|pub\b|beer|bia|啤酒|rooftop/i],
+      ["選物書店",/書店|bookshop|bookstore|nhà sách|選物|select|文具|stationery|zine|古董|vintage|concept/i],
+      ["街區漫遊",/phố đi bộ|步行街|walking street|書街|đường sách|bùi viện|背包客街/i],
       ["服飾購物",/market|chợ|市場|mall|vincom|takashimaya|saigon centre|百貨|商場|shop|store|boutique|服飾|購物|衣|包|選物|outlet|street|街/i],
       ["美食小吃",/ph[oở]|河粉|b[aá]nh|麵包|法國麵包|bún|米線|cơm|飯|粉|麵|餐|食|吃|restaurant|nhà hàng|quán|小吃|海鮮|seafood|bbq|烤|lẩu|火鍋|甜點|dessert|chè|food|夜市/i]
     ];
@@ -707,10 +742,11 @@ footer .hand{color:var(--orange);font-size:14px;display:block}
     }
     function render(){
       var counts={};CATS.forEach(function(c){counts[c]=0});
-      places.forEach(function(p){counts[p.cat]=(counts[p.cat]||0)+1});
+      var all=PRESET.concat(places);
+      all.forEach(function(p){counts[p.cat]=(counts[p.cat]||0)+1});
       fil.innerHTML="";
       ["全部"].concat(CATS).forEach(function(c){
-        var n=c==="全部"?places.length:counts[c];
+        var n=c==="全部"?all.length:counts[c];
         if(c!=="全部"&&!n)return;
         var b=document.createElement("button");b.type="button";b.textContent=c+" "+n;
         b.setAttribute("aria-pressed",filter===c?"true":"false");
@@ -718,18 +754,18 @@ footer .hand{color:var(--orange);font-size:14px;display:block}
         fil.appendChild(b);
       });
       if(filter!=="全部"&&!counts[filter]){filter="全部";return render()}
-      if(!places.length){list.innerHTML='<div class="bin-empty">還沒有地點。輸入名稱按「加入」，或按 Enter。</div>';return}
+      if(!all.length){list.innerHTML='<div class="bin-empty">還沒有地點。輸入名稱按「加入」，或按 Enter。</div>';return}
       var html="";
       CATS.forEach(function(c){
         if(filter!=="全部"&&filter!==c)return;
-        var items=places.filter(function(p){return p.cat===c});
+        var items=all.filter(function(p){return p.cat===c});
         if(!items.length)return;
         html+='<div class="bin-group"><h4>'+c+'</h4>';
         items.forEach(function(p){
-          var q=encodeURIComponent(p.name+" Ho Chi Minh");
-          html+='<div class="place" data-id="'+p.id+'"><div><span class="nm">'+esc(p.name)+'</span><a class="map" href="https://www.google.com/maps/search/?api=1&query='+q+'" target="_blank" rel="noopener">地圖</a>'+noteHtml(p.note)+'</div>'+
+          var q=encodeURIComponent((p.q||p.name)+" Ho Chi Minh");
+          html+='<div class="place" data-id="'+p.id+'"><div><span class="nm">'+esc(p.name)+'</span><a class="map" href="https://www.google.com/maps/search/?api=1&query='+q+'" target="_blank" rel="noopener">地圖</a>'+(p.ig?'<a class="map" href="https://www.instagram.com/'+esc(p.ig)+'/" target="_blank" rel="noopener">IG</a>':'')+noteHtml(p.note)+'</div>'+(p.fixed?'':
             '<select aria-label="改分類">'+CATS.map(function(x){return '<option'+(x===p.cat?' selected':'')+'>'+x+'</option>'}).join("")+'</select>'+
-            '<button type="button" class="del" aria-label="刪除 '+esc(p.name)+'">×</button></div>';
+            '<button type="button" class="del" aria-label="刪除 '+esc(p.name)+'">×</button>')+'</div>';
         });
         html+='</div>';
       });
